@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Tangga — the Rivera household budget, November 2026</title>
+<meta name="description" content="Rumah Tangga is the Rivera household's working budget for November 2026: income, spending, bills, savings goals and reports, all in one ledger that runs offline in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <a href="#/" class="brand-name">Rumah Tangga</a>
+      <p class="brand-sub">The Rivera household ledger</p>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#/" data-route="">Dashboard</a>
+      <a href="#/budget" data-route="budget">Budget</a>
+      <a href="#/transactions" data-route="transactions">Transactions</a>
+      <a href="#/bills" data-route="bills">Bills</a>
+      <a href="#/goals" data-route="goals">Goals</a>
+      <a href="#/reports" data-route="reports">Reports</a>
+      <a href="#/about" data-route="about">About</a>
+    </nav>
+    <div class="side-summary" id="side-summary" aria-live="polite"></div>
+  </aside>
+  <div class="content">
+    <main id="app" class="main"></main>
+    <footer class="footer">
+      <p>Rumah Tangga — a household ledger for the Rivera family, November 2026.
+      Every figure on this site comes from the household's own transactions; nothing
+      leaves your browser. Data is stored only in this browser's local storage.</p>
+    </footer>
+  </div>
+</div>
+
+<dialog id="tx-dialog" class="dialog" aria-labelledby="tx-dialog-title">
+  <form id="tx-form" method="dialog" novalidate>
+    <h2 id="tx-dialog-title">Add a transaction</h2>
+    <p class="dialog-hint" id="tx-dialog-hint">Record money in or money out. Amounts are in US dollars.</p>
+    <div class="field">
+      <label for="tx-desc">What was it?</label>
+      <input id="tx-desc" name="desc" type="text" required maxlength="80"
+        placeholder="e.g. GreenMart groceries" autocomplete="off">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="tx-amount">Amount ($)</label>
+        <input id="tx-amount" name="amount" type="text" inputmode="decimal" required
+          placeholder="e.g. 42.60" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tx-date">Date</label>
+        <input id="tx-date" name="date" type="date" required>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="tx-category">Category</label>
+        <select id="tx-category" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="tx-type">Type</label>
+        <select id="tx-type" name="type">
+          <option value="expense">Money out</option>
+          <option value="income">Money in</option>
+        </select>
+      </div>
+    </div>
+    <p class="form-error" id="tx-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" id="tx-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="tx-save">Save transaction</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dialog" class="dialog dialog-narrow" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Are you sure?</h2>
+  <p id="confirm-text"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-quiet" id="confirm-cancel">Cancel</button>
+    <button type="button" class="btn btn-danger" id="confirm-ok">Yes, do it</button>
+  </div>
+</dialog>
+</body>
+</html>
